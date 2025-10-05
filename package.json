@@ -1,0 +1,50 @@
+{
+  "name": "racc",
+  "displayName": "Racc",
+  "description": "Syntax highlighting and language support for Racc grammar files",
+  "version": "0.1.0",
+  "publisher": "ydah",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ydah/racc-for-vscode"
+  },
+  "bugs": "https://github.com/ydah/racc-for-vscode/issues",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Language Protocol Server"
+  ],
+  "keywords": [
+    "racc",
+    "parser",
+    "grammar",
+    "lalr",
+    "ruby"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "racc",
+        "aliases": [
+          "Racc",
+          "racc"
+        ],
+        "extensions": [
+          ".y"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "racc",
+        "scopeName": "source.racc",
+        "path": "./syntaxes/racc.tmLanguage.json"
+      }
+    ]
+  },
+  "license": "MIT"
+}
