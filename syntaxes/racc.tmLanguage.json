@@ -152,19 +152,19 @@
           "match": "\\|"
         },
         {
-          "name": "keyword.operator.option.racc",
+          "name": "keyword.operator.repetition.optional.racc",
           "match": "\\?"
         },
         {
-          "name": "keyword.operator.many.racc",
+          "name": "keyword.operator.repetition.zero-or-more.racc",
           "match": "\\*"
         },
         {
-          "name": "keyword.operator.many1.racc",
+          "name": "keyword.operator.repetition.one-or-more.racc",
           "match": "\\+"
         },
         {
-          "name": "keyword.operator.group.racc",
+          "name": "punctuation.definition.group.racc",
           "match": "[\\(\\)]"
         },
         {
