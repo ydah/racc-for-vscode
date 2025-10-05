@@ -1,240 +1,254 @@
 {
   "Racc Grammar File Template": {
-    "prefix": "racc-template",
+    "prefix": "racc",
     "body": [
-      "#",
-      "# ${1:Description}",
-      "#",
-      "",
-      "class ${2:ParserName}",
+      "class ${1:ParserName}",
       "rule",
-      "  ${3:target}: ${4:exp}",
-      "    {",
-      "      ${5:result = val[0]}",
-      "    }",
-      "",
-      "  ${4:exp}: ${6:ITEM}",
+      "  ${2:target}: ${3:rule}",
       "end",
-      "",
-      "---- header",
-      "${7:# Header code}",
       "",
       "---- inner",
       "",
-      "def parse(str)",
+      "def parse(${4:input})",
       "  @tokens = []",
-      "  # Tokenize str and populate @tokens",
-      "  $8",
-      "  @tokens.push [false, '$$']",
+      "  ${5:# Tokenize input}",
+      "  @tokens.push [false, '$']",
       "  do_parse",
       "end",
       "",
       "def next_token",
       "  @tokens.shift",
-      "end",
-      "",
-      "---- footer",
-      "${9:# Footer code}",
+      "end$0"
+    ],
+    "description": "Minimal Racc grammar file template"
+  },
+  "Class Declaration": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ParserName}",
+      "${2:rule}",
       "$0"
     ],
-    "description": "Complete Racc grammar file template"
+    "description": "Class declaration"
   },
-  "Rule Definition": {
+  "Rule Section": {
     "prefix": "rule",
     "body": [
-      "${1:rule_name}: ${2:symbol}",
+      "rule",
+      "  $0",
+      "end"
+    ],
+    "description": "Rule section"
+  },
+  "Rule Definition": {
+    "prefix": "r",
+    "body": [
+      "${1:name}: ${2:symbol}$0"
+    ],
+    "description": "Simple rule definition"
+  },
+  "Rule with Action": {
+    "prefix": "ra",
+    "body": [
+      "${1:name}: ${2:symbol}",
       "  {",
       "    ${3:result = val[0]}",
       "  }$0"
     ],
-    "description": "Basic rule definition with action"
+    "description": "Rule definition with action"
   },
-  "Rule Definition (no action)": {
-    "prefix": "rule-simple",
+  "Alternative": {
+    "prefix": "|",
     "body": [
-      "${1:rule_name}: ${2:symbol}$0"
+      "| ${1:symbol}$0"
     ],
-    "description": "Simple rule definition without action"
+    "description": "Alternative production"
   },
-  "Alternative Rule": {
-    "prefix": "alt",
+  "Alternative with Action": {
+    "prefix": "|a",
     "body": [
       "| ${1:symbol}",
       "  {",
       "    ${2:result = val[0]}",
       "  }$0"
     ],
-    "description": "Alternative production rule"
+    "description": "Alternative with action"
   },
-  "List (zero or more)": {
-    "prefix": "list0",
+  "Empty Production": {
+    "prefix": "empty",
     "body": [
-      "${1:list}: /* empty */",
+      "/* empty */$0"
+    ],
+    "description": "Empty production"
+  },
+  "Empty with Action": {
+    "prefix": "emptya",
+    "body": [
+      "/* empty */",
       "  {",
-      "    result = []",
-      "  }",
-      "| ${1:list} ${2:item}",
-      "  {",
-      "    result.push val[1]",
+      "    ${1:result = []}",
       "  }$0"
     ],
-    "description": "List with zero or more items"
+    "description": "Empty production with action"
   },
-  "List (one or more)": {
-    "prefix": "list1",
+  "List Pattern": {
+    "prefix": "list",
     "body": [
-      "${1:list}: ${2:item}",
-      "  {",
-      "    result = [val[0]]",
-      "  }",
-      "| ${1:list} ${2:item}",
-      "  {",
-      "    result.push val[1]",
-      "  }$0"
+      "${1:list}: ${2:item}$0"
     ],
-    "description": "List with one or more items"
+    "description": "List pattern (use with repetition operators)"
   },
-  "Comma-separated List": {
-    "prefix": "list-comma",
+  "Optional": {
+    "prefix": "?",
     "body": [
-      "${1:list}: ${2:item}",
-      "  {",
-      "    result = [val[0]]",
-      "  }",
-      "| ${1:list} ',' ${2:item}",
-      "  {",
-      "    result.push val[2]",
-      "  }$0"
+      "${1:element}?$0"
     ],
-    "description": "Comma-separated list"
+    "description": "Optional (0 or 1) - Racc 1.8.0+"
   },
-  "Optional Element": {
-    "prefix": "optional",
+  "Zero or More": {
+    "prefix": "*",
     "body": [
-      "${1:optional}: /* empty */",
-      "  {",
-      "    result = ${2:nil}",
-      "  }",
-      "| ${3:element}",
-      "  {",
-      "    result = val[0]",
-      "  }$0"
+      "${1:element}*$0"
     ],
-    "description": "Optional element pattern"
+    "description": "Zero or more - Racc 1.8.0+"
   },
-  "Precedence Declaration (left)": {
-    "prefix": "prec-left",
+  "One or More": {
+    "prefix": "+",
     "body": [
-      "prechigh",
-      "  left ${1:'+' '-'}",
-      "preclow$0"
+      "${1:element}+$0"
     ],
-    "description": "Left associative precedence declaration"
+    "description": "One or more - Racc 1.8.0+"
   },
-  "Precedence Declaration (right)": {
-    "prefix": "prec-right",
+  "Group": {
+    "prefix": "(",
     "body": [
-      "prechigh",
-      "  right ${1:'=' '+='}",
-      "preclow$0"
+      "(${1:alternatives})$0"
     ],
-    "description": "Right associative precedence declaration"
+    "description": "Grouping - Racc 1.8.0+"
   },
-  "Precedence Declaration (nonassoc)": {
-    "prefix": "prec-nonassoc",
+  "Precedence Left": {
+    "prefix": "left",
+    "body": [
+      "left ${1:operators}$0"
+    ],
+    "description": "Left associative precedence"
+  },
+  "Precedence Right": {
+    "prefix": "right",
+    "body": [
+      "right ${1:operators}$0"
+    ],
+    "description": "Right associative precedence"
+  },
+  "Precedence Nonassoc": {
+    "prefix": "nonassoc",
+    "body": [
+      "nonassoc ${1:operators}$0"
+    ],
+    "description": "Non-associative precedence"
+  },
+  "Precedence Block": {
+    "prefix": "prec",
     "body": [
       "prechigh",
-      "  nonassoc ${1:'==' '!='}",
+      "  ${1:left} ${2:operators}",
       "preclow$0"
     ],
-    "description": "Non-associative precedence declaration"
+    "description": "Precedence block"
   },
-  "Full Precedence Table": {
-    "prefix": "prec-table",
-    "body": [
-      "prechigh",
-      "  nonassoc ${1:UMINUS}",
-      "  left ${2:'*' '/'}",
-      "  left ${3:'+' '-'}",
-      "preclow$0"
-    ],
-    "description": "Complete precedence table"
-  },
-  "Token Declaration": {
+  "Token": {
     "prefix": "token",
     "body": [
-      "token ${1:IDENTIFIER} ${2:NUMBER} ${3:STRING}$0"
+      "token ${1:TOKENS}$0"
     ],
     "description": "Token declaration"
   },
-  "Start Symbol": {
+  "Start": {
     "prefix": "start",
     "body": [
-      "start ${1:target}$0"
+      "start ${1:symbol}$0"
     ],
-    "description": "Start symbol declaration"
+    "description": "Start symbol"
   },
-  "Options Declaration": {
+  "Options": {
     "prefix": "options",
     "body": [
-      "options ${1|no_result_var,omit_action_call,result_var|}$0"
+      "options ${1:option}$0"
     ],
     "description": "Options declaration"
   },
-  "Expect Declaration": {
+  "Expect": {
     "prefix": "expect",
     "body": [
       "expect ${1:0}$0"
     ],
-    "description": "Expected conflicts declaration"
+    "description": "Expected conflicts"
   },
-  "Convert Block": {
+  "Convert": {
     "prefix": "convert",
     "body": [
       "convert",
       "  ${1:SYMBOL} '${2:value}'",
       "end$0"
     ],
-    "description": "Convert block for token serialization"
+    "description": "Convert block"
   },
-  "Inner Section": {
+  "Header": {
+    "prefix": "header",
+    "body": [
+      "---- header",
+      "${1:# Header code}$0"
+    ],
+    "description": "Header section"
+  },
+  "Inner": {
     "prefix": "inner",
     "body": [
       "---- inner",
       "",
-      "def parse(${1:input})",
-      "  ${2:@tokens = tokenize($1)}",
-      "  @tokens.push [false, '$$']",
-      "  do_parse",
-      "end",
-      "",
-      "def next_token",
-      "  @tokens.shift",
-      "end",
-      "$0"
+      "${1:# Inner code}$0"
     ],
-    "description": "Inner section with parse methods"
+    "description": "Inner section"
   },
-  "Header Section": {
-    "prefix": "header",
-    "body": [
-      "---- header",
-      "${1:# Header code (required modules, etc.)}",
-      "$0"
-    ],
-    "description": "Header section"
-  },
-  "Footer Section": {
+  "Footer": {
     "prefix": "footer",
     "body": [
       "---- footer",
-      "${1:# Footer code (main program, etc.)}",
-      "$0"
+      "${1:# Footer code}$0"
     ],
     "description": "Footer section"
   },
-  "Action Block": {
-    "prefix": "action",
+  "Parse Method": {
+    "prefix": "parse",
+    "body": [
+      "def parse(${1:input})",
+      "  ${2:@tokens = []}",
+      "  @tokens.push [false, '$']",
+      "  do_parse",
+      "end$0"
+    ],
+    "description": "Parse method"
+  },
+  "Next Token": {
+    "prefix": "next_token",
+    "body": [
+      "def next_token",
+      "  ${1:@tokens.shift}",
+      "end$0"
+    ],
+    "description": "Next token method"
+  },
+  "On Error": {
+    "prefix": "on_error",
+    "body": [
+      "def on_error(error_token_id, error_value, value_stack)",
+      "  ${1:raise ParseError, \"parse error\"}",
+      "end$0"
+    ],
+    "description": "Error handler"
+  },
+  "Action": {
+    "prefix": "{",
     "body": [
       "{",
       "  ${1:result = val[0]}",
@@ -243,66 +257,24 @@
     "description": "Action block"
   },
   "Inline Action": {
-    "prefix": "inline-action",
+    "prefix": "{ }",
     "body": [
       "{ ${1:result = val[0]} }$0"
     ],
-    "description": "Inline action block"
+    "description": "Inline action"
   },
-  "Error Handler": {
-    "prefix": "on_error",
+  "Val Access": {
+    "prefix": "val",
     "body": [
-      "def on_error(error_token_id, error_value, value_stack)",
-      "  raise ParseError, \"parse error on value #{error_value.inspect} (#{token_to_str(error_token_id) || '?'})\"",
-      "end$0"
+      "val[${1:0}]$0"
     ],
-    "description": "Error handler method"
+    "description": "Access parsed value"
   },
-  "Calculator Example": {
-    "prefix": "calc-example",
+  "Result Assignment": {
+    "prefix": "result",
     "body": [
-      "class Calculator",
-      "  prechigh",
-      "    nonassoc UMINUS",
-      "    left '*' '/'",
-      "    left '+' '-'",
-      "  preclow",
-      "rule",
-      "  target: exp",
-      "        | /* none */ { result = 0 }",
-      "",
-      "  exp: exp '+' exp { result = val[0] + val[2] }",
-      "     | exp '-' exp { result = val[0] - val[2] }",
-      "     | exp '*' exp { result = val[0] * val[2] }",
-      "     | exp '/' exp { result = val[0] / val[2] }",
-      "     | '(' exp ')' { result = val[1] }",
-      "     | '-' NUMBER  =UMINUS { result = -val[1] }",
-      "     | NUMBER",
-      "end",
-      "",
-      "---- inner",
-      "",
-      "def parse(str)",
-      "  @q = []",
-      "  until str.empty?",
-      "    case str",
-      "    when /\\A\\s+/",
-      "    when /\\A\\d+/",
-      "      @q.push [:NUMBER, $$&.to_i]",
-      "    when /\\A./",
-      "      s = $$&",
-      "      @q.push [s, s]",
-      "    end",
-      "    str = $$'",
-      "  end",
-      "  @q.push [false, '$$end']",
-      "  do_parse",
-      "end",
-      "",
-      "def next_token",
-      "  @q.shift",
-      "end$0"
+      "result = ${1:val[0]}$0"
     ],
-    "description": "Complete calculator example"
+    "description": "Result assignment"
   }
 }
