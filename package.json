@@ -44,6 +44,12 @@
         "scopeName": "source.racc",
         "path": "./syntaxes/racc.tmLanguage.json"
       }
+    ],
+    "snippets": [
+      {
+        "language": "racc",
+        "path": "./snippets/racc.json"
+      }
     ]
   },
   "license": "MIT"
