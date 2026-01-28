@@ -169,7 +169,7 @@ export class RaccParser {
 
         const operatorMatch = line
           .substr(column)
-          .match(/^(:|\||\?|\*|\+|=>|[{}()\[\]])/);
+          .match(/^(::|\||\?|\*|\+|=>|:|[{}()\[\]])/);
         if (operatorMatch) {
           tokens.push({
             type: "OPERATOR",
@@ -243,14 +243,21 @@ export class RaccParser {
 
   private parseClass(): void {
     this.advance();
-    const token = this.currentToken();
-    if (token && token.type === "IDENTIFIER") {
-      const range = this.createRange(token);
-      this.symbolTable.addSymbol(token.value, SymbolType.Rule, {
-        range,
-        nameRange: range,
-      });
-      this.advance();
+
+    while (this.currentToken()) {
+      const token = this.currentToken();
+      if (!token) break;
+
+      if (token.type === "IDENTIFIER") {
+        this.advance();
+        if (this.currentToken()?.value === "::") {
+          this.advance();
+          continue;
+        }
+        break;
+      } else {
+        break;
+      }
     }
   }
 
